@@ -67,3 +67,9 @@ export default tseslint.config([
   },
 ])
 ```
+
+
+# Steps to run the project
+1. Run npx json-server --watch db.json on terminal
+2. npm run dev
+3. open in http://localhost:5173/
