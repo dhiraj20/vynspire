@@ -1,0 +1,100 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "John Doe",
+      "email": "john@example.com"
+    },
+    {
+      "id": "2",
+      "name": "Jane Smith",
+      "email": "jane@example.com"
+    },
+    {
+      "id": "e69e",
+      "first_name": "Dhiraj",
+      "last_name": "Majhi",
+      "email": "dhiraj@gmail.com",
+      "phone_number": "8989898989",
+      "password": "password123",
+      "confirm_password": "password123"
+    },
+    {
+      "id": "d340",
+      "first_name": "Dhiraj",
+      "last_name": "majhi",
+      "email": "raj@gmai.com",
+      "phone_number": "2323232323",
+      "password": "password123",
+      "confirm_password": "password123"
+    },
+    {
+      "id": "7f16",
+      "first_name": "Abhi",
+      "last_name": "abhi",
+      "email": "abhi@gmail.co",
+      "phone_number": "9999999999",
+      "password": "password123",
+      "confirm_password": "password123"
+    },
+    {
+      "id": "6022",
+      "email": "dhiraj@gmail.com",
+      "password": "password123"
+    },
+    {
+      "id": "3365",
+      "email": "abhi@gmail.co",
+      "password": "password123"
+    },
+    {
+      "id": "c260",
+      "email": "dhiraj@gmail.com",
+      "password": "password123"
+    },
+    {
+      "id": "b3e3",
+      "email": "dhiraj@gmail.com",
+      "password": "password123"
+    },
+    {
+      "id": "a177",
+      "email": "dhiraj@gmail.com",
+      "password": "password123"
+    }
+  ],
+  "posts": [
+    {
+      "title": "Default Value",
+      "summary": "<div>Button variant=\"text\"&gt;Text&lt;/Button&gt;</div><div>&lt;Button variant=\"contained\"&gt;Contained&lt;/Button&gt;</div><div>sdsdkflsd</div><div>&lt;Button variant=\"outlined\"&gt;Outlined&lt;/Button&gt;</div>",
+      "date": "2025-08-05T01:37:05.176Z",
+      "author": "Dhiraj",
+      "id": "3c44"
+    },
+    {
+      "title": "Default Value",
+      "summary": "ffff",
+      "date": "2025-08-05T01:41:31.599Z",
+      "author": "Dhiraj",
+      "id": "0b73"
+    },
+    {
+      "id": "fd65",
+      "title": "Default Value",
+      "summary": "dhiraj"
+    },
+    {
+      "id": "d159",
+      "title": "Default Value",
+      "summary": "ffffff",
+      "date": "2025-08-04T17:40:57.164Z"
+    },
+    {
+      "title": "POST new",
+      "summary": "POST newPOST newPOST newPOST newPOST new",
+      "date": "2025-08-05T01:34:33.260Z",
+      "author": "Dhiraj",
+      "id": "31d8"
+    }
+  ]
+}
