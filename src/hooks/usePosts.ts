@@ -45,7 +45,18 @@ export default function usePosts() {
 
   const deletePost = async (id) => {
     try {
-      return await dispatch(deleteSinglePost({ id }));
+      const response = await fetch(`http://localhost:3000/posts/${id}`, {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error("Post update failed");
+      }
+      const data = await response.json();
+      return data;
     } catch (err) {
       console.error("Error deleting post:", err);
     }

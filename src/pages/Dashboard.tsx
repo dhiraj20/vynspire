@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import {
   Typography,
   Grid,
@@ -8,7 +8,6 @@ import {
   Button,
   Box,
 } from "@mui/material";
-import { getPosts, updatePost } from "../store/thunk/post.thunk";
 import { useAppDispatch, useAppSelector } from "../store";
 import { useNavigate } from "react-router-dom";
 import usePosts from "../hooks/usePosts";
@@ -18,7 +17,7 @@ export default function Dashboard() {
   const dispatch = useAppDispatch();
   const posts = useAppSelector((state) => state.posts.posts);
   const navigate = useNavigate();
-  const { fetchPosts, deletePost } = usePosts();
+  const { fetchPosts } = usePosts();
 
   useEffect(() => {
     fetchPosts();
@@ -28,8 +27,32 @@ export default function Dashboard() {
     navigate(`/update-post/${id}`);
   };
 
-  const deletePostHandler = (id) => {
-    deletePost(id);
+  const deletePostHandler = async (id) => {
+    console.log(id);
+    try {
+      const response = await fetch(`http://localhost:3000/posts/${id}`, {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error("Post update failed");
+      }
+      const data = await response.json();
+      return data;
+    } catch (err) {
+      console.error("Error deleting post:", err);
+    }
+  };
+
+  const getSummary = (summary: string) => {
+    const text = summary?.substring(0, 100);
+    if (summary?.length > 100) {
+      return `${text} ...`.toString();
+    }
+    return summary.toString();
   };
 
   return (
@@ -52,9 +75,13 @@ export default function Dashboard() {
                 <Typography variant="h6" gutterBottom>
                   {post.title}
                 </Typography>
-                <Typography variant="body2" color="text.secondary">
-                  {post.summary?.substring(0, 100)}...
-                </Typography>
+                <Typography
+                  variant="body2"
+                  color="text.secondary"
+                  dangerouslySetInnerHTML={{
+                    __html: getSummary(post.summary),
+                  }}
+                ></Typography>
                 <Box mt={2}>
                   <Typography variant="caption" color="text.secondary">
                     By {post.author} |{" "}
@@ -63,7 +90,12 @@ export default function Dashboard() {
                 </Box>
               </CardContent>
               <CardActions sx={{ mt: "auto", p: 2 }}>
-                <Button size="small" variant="outlined" type="button">
+                <Button
+                  size="small"
+                  variant="outlined"
+                  type="button"
+                  onClick={() => navigate(`/post-detail/${post.id}`)}
+                >
                   Read More
                 </Button>
                 <Button

@@ -1,9 +1,10 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { setPosts, setPost } from "../slices/post.slice";
+import { setPosts, setPost, setCommonLoader } from "../slices/post.slice";
 
 export const getPosts = createAsyncThunk(
   "auth/login",
   async (_request, { dispatch }) => {
+    dispatch(setCommonLoader(true));
     try {
       const response = await fetch("http://localhost:3000/posts");
 
@@ -12,6 +13,7 @@ export const getPosts = createAsyncThunk(
       }
       const data = await response.json();
       // If user found, return the first user object
+      dispatch(setCommonLoader(false));
       if (data && data.length > 0) {
         dispatch(setPosts(data));
         return data;
@@ -19,12 +21,14 @@ export const getPosts = createAsyncThunk(
         return new Error("Invalid email or password");
       }
     } catch (error) {
+      dispatch(setCommonLoader(false));
       return dispatch(error?.message);
     }
   }
 );
 
 export const getPost = createAsyncThunk("getPost", async (id, { dispatch }) => {
+  dispatch(setCommonLoader(true));
   try {
     const response = await fetch(`http://localhost:3000/posts/${id}`);
 
@@ -41,12 +45,15 @@ export const getPost = createAsyncThunk("getPost", async (id, { dispatch }) => {
     }
   } catch (error) {
     return dispatch(error?.message);
+  } finally {
+    dispatch(setCommonLoader(false));
   }
 });
 
 export const createPost = createAsyncThunk(
   "createPost",
   async (_request, { dispatch }) => {
+    dispatch(setCommonLoader(true));
     try {
       const response = await fetch("http://localhost:3000/posts", {
         method: "POST",
@@ -63,6 +70,8 @@ export const createPost = createAsyncThunk(
       return data;
     } catch (error) {
       throw new Error(error?.message || "Unknown error");
+    } finally {
+      dispatch(setCommonLoader(false));
     }
   }
 );
@@ -70,6 +79,7 @@ export const createPost = createAsyncThunk(
 export const updatePost = createAsyncThunk(
   "updatePost",
   async ({ id, updatedData }, { dispatch }) => {
+    dispatch(setCommonLoader(true));
     try {
       const response = await fetch(`http://localhost:3000/posts/${id}`, {
         method: "PUT",
@@ -86,6 +96,8 @@ export const updatePost = createAsyncThunk(
       return data;
     } catch (error) {
       throw new Error(error?.message || "Unknown error");
+    } finally {
+      dispatch(setCommonLoader(false));
     }
   }
 );
@@ -93,6 +105,7 @@ export const updatePost = createAsyncThunk(
 export const deletePost = createAsyncThunk(
   "updatePost",
   async ({ id }, { dispatch }) => {
+    dispatch(setCommonLoader(true));
     try {
       const response = await fetch(`http://localhost:3000/posts/${id}`, {
         method: "DELETE",
@@ -104,10 +117,11 @@ export const deletePost = createAsyncThunk(
       if (!response.ok) {
         throw new Error("Post update failed");
       }
-      const data = await response.json();
-      return data;
+      return id;
     } catch (error) {
       throw new Error(error?.message || "Unknown error");
+    } finally {
+      dispatch(setCommonLoader(false));
     }
   }
 );

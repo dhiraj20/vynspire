@@ -3,12 +3,12 @@ import { TextField, Box, Button } from "@mui/material";
 import { useForm, Controller } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
-import { useAppDispatch, useAppSelector } from "../store";
-import { createPost, updatePost } from "../store/thunk/post.thunk";
+import { useAppSelector, useAppDispatch } from "../store";
 import { useParams } from "react-router-dom";
 import { useEffect } from "react";
 import usePosts from "../hooks/usePosts";
 import { useNavigate } from "react-router-dom";
+import { setSnackBar } from "../store/slices/post.slice";
 
 const schema = yup.object().shape({
   title: yup.string().required("Title is required"),
@@ -30,10 +30,10 @@ export default function CreatePost() {
       summary: post?.summary,
     },
   });
-  const dispatch = useAppDispatch();
   const { id } = useParams();
-  const { fetchPost, updatePost } = usePosts();
+  const { fetchPost, updatePost, addPost } = usePosts();
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
     if (id) {
@@ -63,10 +63,15 @@ export default function CreatePost() {
     if (id) {
       const res = await updatePost(id, payload);
       if (res) {
+        dispatch(setSnackBar("Post created successfully!"));
         navigate("/");
       }
     } else {
-      const res = await createPost(payload);
+      const res = await addPost(payload);
+      if (res) {
+        dispatch(setSnackBar("Post created successfully!"));
+        navigate("/");
+      }
     }
   };
 
@@ -74,11 +79,12 @@ export default function CreatePost() {
     <>
       <h2 className="text-center text-2xl font-semibold">Create Post</h2>
       <div className="w-full h-full m-auto border border-gray-50 p-6 rounded-lg shadow-lg">
-        <Box
-          component="form"
+        <form
           noValidate
-          autoComplete="off"
-          onSubmit={handleSubmit((data) => createPostHandler(data))}
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleSubmit(createPostHandler)();
+          }}
         >
           <TextField
             id="title"
@@ -116,7 +122,7 @@ export default function CreatePost() {
               {id ? "Update Post" : "Create post"}
             </Button>
           </Box>
-        </Box>
+        </form>
       </div>
     </>
   );

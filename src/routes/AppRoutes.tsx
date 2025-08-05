@@ -5,6 +5,7 @@ import Login from "../pages/Login";
 import CreatePost from "../pages/CreatePost";
 import Dashboard from "../pages/Dashboard";
 import ProtectedRoute from "./ProtectedRoute";
+import PostDetail from "../pages/PostDetail";
 
 const AppRoutes = () => {
   const routes = useRoutes([
@@ -28,6 +29,12 @@ const AppRoutes = () => {
             <ProtectedRoute>
               <CreatePost />
             </ProtectedRoute>
+          ),
+        },
+         {
+          path: "/post-detail/:id",
+          element: (
+              <PostDetail />
           ),
         },
       ],

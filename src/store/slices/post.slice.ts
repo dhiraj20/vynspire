@@ -1,25 +1,35 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   posts: [],
-  post: {}
+  post: {},
+  commonLoader: false,
+  snackbar: ''
 };
 
 const authSlice = createSlice({
-  name: 'posts',
+  name: "posts",
   initialState,
   reducers: {
     setPosts: (state, action) => ({
       ...state,
-      posts: action.payload
+      posts: action.payload,
     }),
     setPost: (state, action) => ({
       ...state,
-      post: action.payload
-    })
-  }
+      post: action.payload,
+    }),
+    setCommonLoader: (state, action) => ({
+      ...state,
+      commonLoader: action.payload,
+    }),
+    setSnackBar: (state, action) => ({
+      ...state,
+      snackbar: action.payload,
+    }),
+  },
 });
 
-export const { setPosts, setPost } = authSlice.actions;
+export const { setPosts, setPost, setCommonLoader, setSnackBar } = authSlice.actions;
 
 export default authSlice.reducer;
