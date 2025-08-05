@@ -67,6 +67,7 @@ export default function Login() {
             label="Password"
             variant="standard"
             fullWidth
+            type="password"
             sx={{ mt: 3 }}
             {...register("password")}
           />

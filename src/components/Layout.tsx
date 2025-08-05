@@ -41,7 +41,7 @@ export default function Layout() {
 
   const logoutHandler = () => {
     localStorage.clear();
-     navigate("/login");
+     navigate("/");
   };
 
   const createPostHandler = () => {

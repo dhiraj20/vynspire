@@ -11,6 +11,7 @@ import {
 import { useAppDispatch, useAppSelector } from "../store";
 import { useNavigate } from "react-router-dom";
 import usePosts from "../hooks/usePosts";
+import { useAuth } from "../hooks/useAuth";
 
 export default function Dashboard() {
   // const [posts, setPosts] = useState([]);
@@ -18,6 +19,7 @@ export default function Dashboard() {
   const posts = useAppSelector((state) => state.posts.posts);
   const navigate = useNavigate();
   const { fetchPosts } = usePosts();
+  const { isAuthenticated } = useAuth();
 
   useEffect(() => {
     fetchPosts();
@@ -98,22 +100,26 @@ export default function Dashboard() {
                 >
                   Read More
                 </Button>
-                <Button
-                  size="small"
-                  variant="outlined"
-                  onClick={() => updateHandler(post.id)}
-                  type="button"
-                >
-                  Update
-                </Button>
-                <Button
-                  size="small"
-                  variant="outlined"
-                  onClick={() => deletePostHandler(post.id)}
-                  type="button"
-                >
-                  Delete
-                </Button>
+                {isAuthenticated && (
+                  <>
+                    <Button
+                      size="small"
+                      variant="outlined"
+                      onClick={() => updateHandler(post.id)}
+                      type="button"
+                    >
+                      Update
+                    </Button>
+                    <Button
+                      size="small"
+                      variant="outlined"
+                      onClick={() => deletePostHandler(post.id)}
+                      type="button"
+                    >
+                      Delete
+                    </Button>
+                  </>
+                )}
               </CardActions>
             </Card>
           </Grid>
